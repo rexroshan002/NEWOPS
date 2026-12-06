@@ -1,0 +1,6 @@
+{
+  "name": "Through the Clouds",
+  "description": "An interactive 3D volumetric cloud fly-through with a synchronized music player, tear-off calendar, star-chart constellation reader, and playful logic finale.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

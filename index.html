@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Through the Clouds</title>
+    <meta
+      name="description"
+      content="An interactive 3D volumetric cloud fly-through with a synchronized music player, tear-off calendar, constellation star chart, psychology mirror, and downloadable sky keepsake."
+    />
+    <meta property="og:title" content="Through the Clouds" />
+    <meta
+      property="og:description"
+      content="An interactive 3D volumetric cloud fly-through with a synchronized music player, tear-off calendar, constellation star chart, psychology mirror, and downloadable sky keepsake."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="skyCanvas" aria-hidden="true"></canvas>
+
+    <div class="app-scroll-shell" id="appScrollShell">
+      <main class="viewport-stage">
+      <!-- Primary Flexible Story Card -->
+      <section class="flexible-card" id="cardShell" aria-live="polite">
+        <div class="card-topbar">
+          <nav class="progress-rail" aria-label="Journey steps">
+            <div class="rail-track" aria-hidden="true">
+              <div class="rail-fill" id="railFill"></div>
+            </div>
+            <div class="rail-dots" id="railDots">
+              <button type="button" class="dot active" data-step="0" aria-label="Step 1: Soundtrack"></button>
+              <button type="button" class="dot" data-step="1" aria-label="Step 2: Birth Date"></button>
+              <button type="button" class="dot" data-step="2" aria-label="Step 3: Star Chart"></button>
+              <button type="button" class="dot" data-step="3" aria-label="Step 4: The Mirror"></button>
+              <button type="button" class="dot" data-step="4" aria-label="Step 5: The Real Question"></button>
+              <button type="button" class="dot" data-step="5" aria-label="Step 6: Keepsake"></button>
+            </div>
+          </nav>
+
+          <div class="topbar-controls">
+            <button
+              type="button"
+              class="topbar-btn sfx-btn is-on"
+              id="sfxToggleBtn"
+              aria-pressed="true"
+              aria-label="Toggle interface sounds"
+              title="Interface click sounds"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+              <span id="sfxToggleLabel">SFX</span>
+            </button>
+
+            <button type="button" class="topbar-btn back-btn" id="backBtn" hidden aria-label="Go back">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+              <span>Back</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-content" id="stageContent">
+          <p class="eyebrow stagger-1" id="eyebrow">01. Soundtrack</p>
+          <h1 class="hero-title stagger-2" id="title">
+            Choose a track for the climb
+          </h1>
+          <p class="body-copy stagger-3" id="subtitle">
+            Preview a song to set the mood, then step into the clouds.
+          </p>
+
+          <div class="interactive-grid stagger-4" id="dynamicArea"></div>
+          <div class="action-row stagger-5" id="actions"></div>
+        </div>
+      </section>
+
+      <!-- Music Chooser + Player + Likes Component -->
+      <article class="player" aria-label="Music player">
+        <div class="player-body">
+          <div class="track">
+            <div class="covers" id="coversStack"></div>
+            <div class="track-text">
+              <h2 class="track-title">
+                <span class="t-text-swap">I Wanna Be Yours</span>
+              </h2>
+              <p class="track-artist">
+                <span class="t-text-swap">Arctic Monkeys</span>
+              </p>
+              <p class="track-mode" id="audioModeLabel">Ready to play</p>
+            </div>
+            <button
+              type="button"
+              class="t-like icon-btn"
+              data-liked="false"
+              aria-pressed="false"
+              aria-label="Like"
+            >
+              <span class="t-like-icon">
+                <svg
+                  class="hi t-like-heart"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
+                  />
+                </svg>
+              </span>
+              <span class="t-like-particles" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+            </button>
+          </div>
+
+          <div class="volume-row">
+            <button
+              type="button"
+              class="icon-btn mute-btn"
+              id="muteBtn"
+              aria-label="Mute audio"
+              aria-pressed="false"
+              title="Mute / Unmute"
+            >
+              <svg id="volIconOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <svg id="volIconOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </svg>
+            </button>
+            <input
+              type="range"
+              id="playerVolume"
+              class="player-volume"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.7"
+              aria-label="Music volume"
+            />
+            <span class="vol-label" id="volLabel">70%</span>
+            <button
+              type="button"
+              class="loop-btn is-looping"
+              id="loopBtn"
+              aria-pressed="true"
+              aria-label="Toggle track repeat"
+              title="Repeat track"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m17 2 4 4-4 4" />
+                <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+                <path d="m7 22-4-4 4-4" />
+                <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="progress">
+            <div
+              class="bar"
+              role="slider"
+              tabindex="0"
+              aria-label="Seek timeline"
+              aria-valuemin="0"
+              aria-valuemax="184"
+              aria-valuenow="0"
+              aria-valuetext="0:00"
+            >
+              <span class="bar-fill"></span>
+              <span class="bar-thumb" aria-hidden="true"></span>
+            </div>
+            <div class="times">
+              <span class="elapsed">0:00</span>
+              <span class="duration t-digit-group">3:04</span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button
+              type="button"
+              class="icon-btn prev"
+              aria-label="Previous song"
+              title="Previous song"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 5a1 1 0 0 1 1 1v12a1 1 0 1 1-2 0V6a1 1 0 0 1 1-1Zm12.48 1.15a1.1 1.1 0 0 1 .52.94v9.82a1.1 1.1 0 0 1-1.66.95l-8.2-4.91a1.1 1.1 0 0 1 0-1.9l8.2-4.91a1.1 1.1 0 0 1 1.14.01Z" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="icon-btn seek"
+              data-seek="-10"
+              aria-label="Back 10 seconds"
+              title="Back 10 seconds"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+                <text x="12" y="15.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" stroke="none">10</text>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="play"
+              aria-label="Play"
+              aria-pressed="false"
+            >
+              <svg class="pp" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="pp-a" d="M8 5L13.5 8.5L13.5 15.5L8 19Z" />
+                <path class="pp-b" d="M13.5 8.5L19 12L19 12L13.5 15.5Z" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="icon-btn seek"
+              data-seek="10"
+              aria-label="Forward 10 seconds"
+              title="Forward 10 seconds"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
+                <path d="M21 3v5h-5" />
+                <text x="12" y="15.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" stroke="none">10</text>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="icon-btn next"
+              aria-label="Next song"
+              title="Next song"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18 5a1 1 0 0 1 1 1v12a1 1 0 1 1-2 0V6a1 1 0 0 1 1-1ZM5.52 6.15a1.1 1.1 0 0 1 1.14-.01l8.2 4.91a1.1 1.1 0 0 1 0 1.9l-8.2 4.91A1.1 1.1 0 0 1 5 16.91V7.09a1.1 1.1 0 0 1 .52-.94Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <div class="t-acc" data-open="false">
+          <button
+            type="button"
+            class="t-acc-trigger likers"
+            aria-expanded="false"
+            aria-controls="likers-panel"
+          >
+            <span class="likers-faces" id="likersFaces"></span>
+            <span class="likers-label">
+              <span class="t-digit-group" id="likesCountGroup">24</span>
+              <span>likes</span>
+            </span>
+            <span class="t-acc-chevron">
+              <svg
+                class="hi"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.25"
+                aria-hidden="true"
+              >
+                <path d="M7.5 10.5 12 15l4.5-4.5" />
+              </svg>
+            </span>
+          </button>
+
+          <div class="t-acc-panel" id="likers-panel">
+            <div class="t-acc-panel-clip">
+              <div class="t-acc-panel-inner">
+                <ul class="likers-list" id="likersList"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      </main>
+
+      <!-- Hidden-until-scroll Gravity Letters Finale (Unlocked only after Step 6) -->
+      <section
+        class="gravity-section"
+        id="gravitySection"
+        aria-label="Made with Rex interactive gravity letters"
+        hidden
+      >
+        <button
+          type="button"
+          class="gravity-return-btn"
+          id="gravityReturnBtn"
+          aria-label="Scroll back up to Sky Keepsake"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 15l-6-6-6 6" />
+          </svg>
+          <span>Back to Keepsake</span>
+        </button>
+
+        <canvas
+          id="gravityCanvas"
+          class="gravity-canvas"
+          aria-label="MADE WITH REX interactive glyph sand canvas — drag to slice"
+        ></canvas>
+
+        <p class="gravity-hint" aria-hidden="true">
+          Your support means more than you know
+        </p>
+      </section>
+    </div>
+
+    <audio id="loopAudio" preload="auto" crossorigin="anonymous"></audio>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
