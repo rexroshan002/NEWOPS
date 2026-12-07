@@ -97,12 +97,9 @@ npm run preview  # Previews the production build locally
 
 ## GitHub Pages Deployment
 
-This repository includes `.github/workflows/deploy-pages.yml` and `base: './'` in `vite.config.ts` so every push to `main` automatically builds and publishes to **GitHub Pages**:
+This repository includes `.github/workflows/deploy-pages.yml` and `base: './'` in `vite.config.ts`. The workflow installs the committed npm lockfile with `npm ci`, then builds and publishes to **GitHub Pages** on every push to `main`.
 
-1. Push the repository to `https://github.com/rexroshan002/NEWOPS.git` (`main` branch).
-2. In your repository on GitHub, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
-3. Once the **Deploy to GitHub Pages** workflow finishes (~1 min), the live app is available at:
-   **`https://rexroshan002.github.io/NEWOPS/`**
+The live app is available at **[https://rexroshan002.github.io/NEWOPS/](https://rexroshan002.github.io/NEWOPS/)**. For first-time setup, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**; subsequent pushes to `main` deploy automatically.
 
 ---
 
